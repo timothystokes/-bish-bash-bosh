@@ -26,6 +26,17 @@ A loop engineering harness for software delivery.
 npm install -g github:timothystokes/-bish-bash-bosh   # or, from a clone: npm install && npm link
 ```
 
+On Windows PowerShell, npm's `.ps1` shims are blocked by the default execution policy
+("running scripts is disabled on this system"). Allow locally created scripts for your user once:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```
+
+If your organisation's policy forbids that, delete the `-bish.ps1`, `-bash.ps1` and `-bosh.ps1` shims
+in `%APPDATA%\npm` so PowerShell uses the `.cmd` shims, or run `-bish.cmd` directly. Reinstalling
+recreates the `.ps1` shims.
+
 ## New Objective
 
 1. Create a git base repository for your new objective.
